@@ -139,7 +139,14 @@ export function Terms() {
           </ul>
         </Section>
 
-        <p className="px-1 text-xs text-ink-soft">Última actualización: 16 de noviembre de 2026.</p>
+        <Section icon={<ShieldCheck size={19} />} title="Avisos de errores">
+          <p>
+            Si la app falla, envía un informe técnico del error a Sentry, en servidores de la Unión Europea, para que podamos arreglarlo.
+            Ese informe no lleva tu nombre, tu correo, tu teléfono ni lo que escribes en la app.
+          </p>
+        </Section>
+
+        <p className="px-1 text-xs text-ink-soft">Última actualización: 1 de diciembre de 2026.</p>
       </div>
     </div>
   )

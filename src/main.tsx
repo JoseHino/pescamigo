@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, NavLink, Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { CalendarDays, LayoutDashboard, Map as MapIcon, MessageCircle, RefreshCw, Ticket, User as UserIcon, CalendarRange } from 'lucide-react'
 import './index.css'
+import { Sentry } from './lib/errores'
 import { Capacitor } from '@capacitor/core'
 import { isPast, isUnread, useAppState, useMe } from './data/store'
 import { Auth, RoleSetup, Welcome } from './pages/auth'
@@ -169,7 +170,11 @@ document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && !inM
 // En la app de App Store / Google Play el contenido llega hasta arriba: se deja sitio a la barra de estado.
 if (Capacitor.isNativePlatform()) document.documentElement.classList.add('native')
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('root')!, {
+  onUncaughtError: Sentry.reactErrorHandler(),
+  onCaughtError: Sentry.reactErrorHandler(),
+  onRecoverableError: Sentry.reactErrorHandler(),
+}).render(
   <StrictMode>
     <HashRouter>
       <Frame>
