@@ -23,7 +23,7 @@ export function Welcome() {
     <div className="flex h-full flex-col bg-ink text-white lg:flex-row">
       <div className="relative flex flex-1 flex-col justify-end overflow-hidden px-6 pb-8 lg:px-16 lg:pb-20">
         {/* Foto de portada (barco saliendo a pescar) con degradado para que el texto se lea */}
-        <img src="./bienvenida.jpg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+        <img src="./bienvenida.jpg" alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/30 via-ink/10 to-ink/90" aria-hidden="true" />
         <div className="relative lg:max-w-xl">
           <h1 className="text-[34px] font-extrabold leading-[1.08] tracking-tight lg:text-[52px]">
